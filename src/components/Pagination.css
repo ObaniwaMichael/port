@@ -1,0 +1,126 @@
+.pagination {
+  position: fixed;
+  right: 50px;
+  bottom: 50px;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+}
+
+.pagination-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  padding: 0;
+}
+
+.pagination-button:hover {
+  opacity: 0.8;
+}
+
+.pagination-button.active .pagination-number {
+  opacity: 1;
+}
+
+.pagination-button.active .pagination-label {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+.pagination-number {
+  font-family: 'Menlo', 'SF Mono', ui-monospace, monospace;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--highlight-color);
+  line-height: 1;
+  transition: opacity 0.2s ease;
+}
+
+.pagination-button:not(.active) .pagination-number {
+  opacity: 0.6;
+}
+
+.pagination-label {
+  font-size: 14px;
+  color: var(--text-color);
+  font-weight: 400;
+  text-transform: capitalize;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.pagination-button:not(.active) .pagination-label {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.pagination-button:hover .pagination-label {
+  color: var(--text-color);
+}
+
+.pagination-home-button {
+  margin-right: 8px;
+}
+
+.pagination-home-button .pagination-number {
+  opacity: 0.8;
+}
+
+.pagination-home-button:hover .pagination-number {
+  opacity: 1;
+}
+
+.pagination-cv-button {
+  text-decoration: none;
+  color: inherit;
+  margin-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 24px;
+}
+
+.pagination-cv-button .pagination-number {
+  opacity: 0.8;
+}
+
+.pagination-cv-button:hover .pagination-number {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    right: 30px;
+    bottom: 30px;
+    gap: 24px;
+  }
+
+  .pagination-number {
+    font-size: 20px;
+  }
+
+  .pagination-label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    right: 20px;
+    bottom: 20px;
+    gap: 16px;
+  }
+
+  .pagination-number {
+    font-size: 18px;
+  }
+
+  .pagination-label {
+    font-size: 11px;
+  }
+}
